@@ -1,0 +1,36 @@
+{
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.1.0/asset.schema.json",
+  "schema": 1,
+  "name": "canvas-shelter",
+  "title": "Canvas shelter",
+  "description": "A canvas shelter for Blender: a sewn sheet hung over a rope between two trees and pegged down.",
+  "version": "1.0.0",
+  "type": "assembly",
+  "license": "CC0-1.0",
+  "repository": "https://github.com/StoryUniverseStudio/canvas-shelter",
+  "blender": {
+    "tested": "5.3"
+  },
+  "dependencies": {
+    "open": {
+      "StoryUniverseStudio/wooden-peg": "1.0.0",
+      "StoryUniverseStudio/canvas": "1.0.0",
+      "StoryUniverseStudio/hemp": "1.0.0",
+      "StoryUniverseStudio/wood-oak": "1.0.4"
+    },
+    "build": {
+      "StoryUniverseStudio/cloth-sheet": "1.0.0",
+      "StoryUniverseStudio/rope": "1.0.0",
+      "StoryUniverseStudio/wooden-peg": "1.0.0",
+      "StoryUniverseStudio/canvas": "1.0.0",
+      "StoryUniverseStudio/hemp": "1.0.0",
+      "StoryUniverseStudio/wood-oak": "1.0.4"
+    }
+  },
+  "release_files": {
+    "Canvas shelter - Hero.blend": {
+      "size": 125671235,
+      "sha256": "a4ce0b11526f5e366975796bd0d2ba52c8cb65ad5c5b761db1a27491209aa4a5"
+    }
+  }
+}
