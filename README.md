@@ -22,14 +22,7 @@ git clone https://github.com/StoryUniverseStudio/canvas-shelter
 python3 asset-format/asset_tool.py fetch canvas-shelter
 ```
 
-Then open one of these, or append the **Canvas shelter** collection:
-
-| File | For | Faces |
-|---|---|---|
-| `Canvas shelter.blend` | Changing the pieces | Depends on Detail |
-| `Canvas shelter - Hero.blend` | Close-ups | 3,378,933 |
-| `Canvas shelter - Standard.blend` | Normal shots | 153,380 |
-| `Canvas shelter - Background.blend` | Filling a scene | 7,621 |
+Then link or append the **Canvas shelter** collection from `Canvas shelter.blend`. It has no scripts inside.
 
 Move or turn it with the empty in the middle, which is at ground level. Made and tested in Blender 5.3. Older versions haven't been tested.
 
@@ -46,7 +39,7 @@ Move or turn it with the empty in the middle, which is at ground level. Made and
 - **Move, delete or swap** any piece. Nothing else depends on it.
 - **Oiled canvas:** swap the sheet's material for **Oiled canvas** from [Canvas](https://github.com/StoryUniverseStudio/canvas).
 - **Sewing, patches and dirt:** open `Canvas shelter.blend`, select the sheet, and change its **Cloth sheet** modifier. [Cloth sheet](https://github.com/StoryUniverseStudio/cloth-sheet) explains the settings.
-- **Size:** the resting shape was simulated for a sheet 3.1 × 3.05 metres. For another size, run `source/drape.py` again, as below.
+- **Size:** the resting shape was simulated for a sheet 3.1 × 3.05 metres. [Cloth drape](https://github.com/StoryUniverseStudio/cloth-drape) explains how to use your own shape for another size.
 
 ![The knot at one end of the ridge rope](images/knot.jpg)
 
@@ -57,26 +50,31 @@ Move or turn it with the empty in the middle, which is at ground level. Made and
 | Piece | Repository |
 |---|---|
 | The sheet | [Cloth sheet](https://github.com/StoryUniverseStudio/cloth-sheet) |
+| How the sheet hangs | [Cloth drape](https://github.com/StoryUniverseStudio/cloth-drape) |
 | Ridge rope and cords | [Rope](https://github.com/StoryUniverseStudio/rope) |
 | Pegs | [Wooden peg](https://github.com/StoryUniverseStudio/wooden-peg) |
 | Materials | [Canvas](https://github.com/StoryUniverseStudio/canvas), [Hemp](https://github.com/StoryUniverseStudio/hemp) and [Oak wood](https://github.com/StoryUniverseStudio/wood-oak) |
 
-## Getting the Hero file
-
-`Canvas shelter - Hero.blend` is 126 MB, so it's attached to the [release](https://github.com/StoryUniverseStudio/canvas-shelter/releases) and doesn't come with a clone. Either:
-
-- **Use the tool:** put [Asset format](https://github.com/StoryUniverseStudio/asset-format) beside this folder and run `python3 asset-format/asset_tool.py fetch canvas-shelter`. It downloads the file and checks it.
-- **Or by hand:** download `Canvas.shelter.-.Hero.blend` from the release, rename it to `Canvas shelter - Hero.blend`, and put it in this folder.
-
 ## Rebuilding it
 
-`python3 asset-format/asset_tool.py fetch canvas-shelter --build` gets everything needed. Then, from this folder, run:
+You only need this if you change the design. It's described in one file, `Canvas shelter.json`, which lists the parts, their settings and where each piece goes. There are no scripts here. The shared compiler in [asset-format](https://github.com/StoryUniverseStudio/asset-format) builds the Blender files from it:
 
 ```
-blender -b --factory-startup --python-exit-code 1 -P source/build.py
+python3 asset-format/asset_tool.py fetch canvas-shelter --build
+blender -b --factory-startup --python-exit-code 1 -P asset-format/compile.py -- "canvas-shelter/Canvas shelter.json" --make adjustable
 ```
 
-To change how the sheet hangs, edit `source/drape.py` and run it the same way first.
+## Ready-made versions
+
+These are plain meshes that can't be adjusted, for finished scenes. They aren't stored here. Build one with `--make`, such as `--make "Canvas shelter:Standard"`, or leave out `--make` to build everything.
+
+| Level | For | Faces |
+|---|---|---|
+| Hero | Close-ups | 3,378,933 |
+| Standard | Normal shots | 153,380 |
+| Background | Filling a scene | 7,621 |
+
+How recipes work is explained in [RECIPES.md](https://github.com/StoryUniverseStudio/asset-format/blob/v1.6.1/RECIPES.md).
 
 Notes for AI agents are in [AGENTS.md](AGENTS.md). The version and exact versions of what this needs are in [asset.json](asset.json), in a [format](https://github.com/StoryUniverseStudio/asset-format) that programs can read.
 
@@ -98,7 +96,7 @@ See [ambientCG's licence page](https://docs.ambientcg.com/license/) for their te
 
 This was made with AI assistance, using **Claude Opus 5.6** by [Anthropic](https://www.anthropic.com/) (model ID `claude-opus-5-6`) in [Claude Code](https://claude.com/claude-code).
 
-- **What the AI did:** wrote the Blender Python scripts that generate the models and materials, chose the textures, rendered the previews and wrote this readme.
+- **What the AI did:** wrote the recipe, the parts and the program that builds it, chose the textures, rendered the previews and wrote this readme.
 - **What a person did:** directed the work, set the quality target and reviewed the results.
 - **What isn't from this process:** the texture images, which are ambientCG's work, as credited above.
 
@@ -108,5 +106,6 @@ This was made with AI assistance, using **Claude Opus 5.6** by [Anthropic](https
 
 ## Versions
 
+- **2.0.0:** now built from a recipe, `Canvas shelter.json`, instead of its own scripts. The sheet's second modifier is now called **Cloth drape**. Ready-made files are no longer stored here, because the recipe can build them. The old files and scripts are in version 1.0.1. It looks the same
 - **1.0.1:** adds tags and a thumbnail to asset.json. The Blender files are the same
 - **1.0.0:** first version
