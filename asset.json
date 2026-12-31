@@ -1,10 +1,10 @@
 {
-  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.6.0/asset.schema.json",
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.7.1/asset.schema.json",
   "schema": 1,
   "name": "canvas-shelter",
   "title": "Canvas shelter",
   "description": "A canvas shelter for Blender: a sewn sheet hung over a rope between two trees and pegged down.",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "type": "assembly",
   "license": "CC0-1.0",
   "repository": "https://github.com/StoryUniverseStudio/canvas-shelter",
@@ -13,23 +13,23 @@
   "blender": {"tested": "5.3"},
   "dependencies": {
     "open": {
-      "StoryUniverseStudio/canvas": "1.0.1",
+      "StoryUniverseStudio/canvas": "1.0.2",
       "StoryUniverseStudio/cloth-drape": "1.0.0",
-      "StoryUniverseStudio/cloth-sheet": "1.1.0",
-      "StoryUniverseStudio/hemp": "1.0.1",
-      "StoryUniverseStudio/rope": "1.0.1",
-      "StoryUniverseStudio/wood-oak": "1.0.5",
-      "StoryUniverseStudio/wooden-peg": "1.0.1"
+      "StoryUniverseStudio/cloth-sheet": "1.2.0",
+      "StoryUniverseStudio/hemp": "1.0.2",
+      "StoryUniverseStudio/rope": "1.1.0",
+      "StoryUniverseStudio/wood-oak": "1.0.6",
+      "StoryUniverseStudio/wooden-peg": "1.1.0"
     },
     "build": {
-      "StoryUniverseStudio/asset-format": "1.6.1",
-      "StoryUniverseStudio/canvas": "1.0.1",
+      "StoryUniverseStudio/asset-format": "1.7.2",
+      "StoryUniverseStudio/canvas": "1.0.2",
       "StoryUniverseStudio/cloth-drape": "1.0.0",
-      "StoryUniverseStudio/cloth-sheet": "1.1.0",
-      "StoryUniverseStudio/hemp": "1.0.1",
-      "StoryUniverseStudio/rope": "1.0.1",
-      "StoryUniverseStudio/wood-oak": "1.0.5",
-      "StoryUniverseStudio/wooden-peg": "1.0.1"
+      "StoryUniverseStudio/cloth-sheet": "1.2.0",
+      "StoryUniverseStudio/hemp": "1.0.2",
+      "StoryUniverseStudio/rope": "1.1.0",
+      "StoryUniverseStudio/wood-oak": "1.0.6",
+      "StoryUniverseStudio/wooden-peg": "1.1.0"
     }
   },
   "recipes": ["Canvas shelter.json"],
